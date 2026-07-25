@@ -1,35 +1,44 @@
-# Demo
+# finlaticswebdev_project3 Tutorial
 
-This is a simple demo section for your project.
+This project is a RAG chatbot application built with Next.js, NextAuth, Prisma, and Google Gemini embeddings.
 
-## Getting Started
+## Setup
 
-1. Clone the repository:
+1. Create a local environment file:
     ```bash
-    git clone https://github.com/yourusername/your-repo.git
-    cd your-repo
+    cp .env.local.example .env.local
     ```
-
 2. Install dependencies:
     ```bash
     npm install
     ```
-
-3. Start the development server:
+3. Run the app:
     ```bash
-    npm start
+    npm run dev
+    ```
+4. Open the app in your browser:
+    ```bash
+    http://localhost:3000
     ```
 
-## Example Usage
+## Required environment variables
 
-```js
-import { DemoComponent } from 'your-library';
+Update `.env.local` with values for:
 
-function App() {
-  return <DemoComponent />;
-}
-```
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `GEMINI_API_KEY`
+- `DATABASE_URL`
 
-## Screenshots
+## Usage
 
-![Demo Screenshot](./assets/demo-screenshot.png)
+1. Sign in with Google.
+2. Upload a text-searchable PDF.
+3. Wait for the document to process.
+4. Ask questions in the chat interface.
+
+## Notes
+
+- The project uses `pdf-parse` for PDF text extraction.
+- The embedding model is `models/gemini-embedding-001` with `outputDimensionality: 768`.
+- If you push this repo to GitHub, make sure `.gitignore` includes `node_modules`, `.env`, `.env.local`, and `.next`.
