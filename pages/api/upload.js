@@ -1,6 +1,9 @@
+// `CanvasFactory` must be required before `PDFParse` to polyfill
+// server-side canvas/DOMMatrix behavior in serverless environments.
+const { CanvasFactory } = require('pdf-parse/worker');
+const { PDFParse } = require('pdf-parse');
 import formidable from 'formidable';
 import fs from 'fs';
-const { PDFParse } = require('pdf-parse');
 import prisma from '../../lib/db';
 import { getServerSession } from '../../lib/auth';
 
@@ -74,7 +77,7 @@ export default async function handler(req, res) {
   try {
     // 2. Extract text from PDF
     const dataBuffer = fs.readFileSync(file.filepath);
-    const pdfParser = new PDFParse({ data: dataBuffer });
+    const pdfParser = new PDFParse({ data: dataBuffer, CanvasFactory });
     const pdfData = await pdfParser.getText();
     
     parsedText = pdfData.text ?? pdfData;
